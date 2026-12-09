@@ -1,0 +1,18 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Page</title>
+    <link rel="stylesheet" href="{% static 'myapp/css/styles2.css' %}">  <!-- Load CSS -->
+</head>
+<body>
+    <h1>Welcome to the About Page</h1>
+    <p>This page has custom styling and JavaScript.</p>
+
+    <button id="alertButton">Click Me</button>  <!-- JavaScript Interaction -->
+
+    <script src="{% static 'myapp/js/script2.js' %}"></script>  <!-- Load JavaScript -->
+</body>
+</html>

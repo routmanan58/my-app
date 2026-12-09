@@ -1,0 +1,69 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Django Page</title>
+    <!-- Link to the CSS file -->
+    <link rel="stylesheet" href="{% static 'myapp/css/style.css' %}">
+    <link rel="icon" href="{% static 'myapp/images/favicon.ico' %}" type="image/x-icon">
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <h1>Hello, I am Jarvis at Your Command, Sir!</h1>
+    </header>
+
+    <!-- About Page Button -->
+    <a href="{% url 'about' %}">
+        <button>About Page</button>
+    </a>
+    
+    <!-- Main Content Section -->
+    <main>
+        <p>I am built using HTML, CSS, and JavaScript in a Django project.</p>
+        
+        <!-- Sample Image -->
+        <img src="https://wallpaperaccess.com/full/190377.jpg" alt="Sample Image" class="my-image">
+        
+        <!-- Custom Button -->
+        <button id="myButton">Click Me</button>
+    </main>
+
+    <!-- Music Control Button -->
+    <button id="toggleMusic">Pause Music</button>
+
+    <!-- Background Audio -->
+    <audio id="backgroundMusic" loop autoplay>
+        <source src="{% static 'myapp/audio/background.mp3' %}" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <!-- Music Control Script -->
+    <script>
+        const toggleButton = document.getElementById('toggleMusic');
+        const audio = document.getElementById('backgroundMusic');
+        let isPlaying = true;
+
+        toggleButton.addEventListener('click', () => {
+            if (isPlaying) {
+                audio.pause();
+                toggleButton.textContent = 'Play Music';
+            } else {
+                audio.play();
+                toggleButton.textContent = 'Pause Music';
+            }
+            isPlaying = !isPlaying;
+        });
+    </script>
+
+    <!-- Footer Section -->
+    <footer>
+        <p>&copy; 2025 By Raj project</p>
+    </footer>
+    
+    <!-- JavaScript File -->
+    <script src="{% static 'myapp/js/script.js' %}"></script>
+</body>
+</html>
